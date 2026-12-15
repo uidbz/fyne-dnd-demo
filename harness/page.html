@@ -1,0 +1,16 @@
+<!doctype html><html><body style="margin:0">
+<div id="src" draggable="true" style="width:100vw;height:45vh;background:#36c;color:white;font-size:40px">drag me</div>
+<div id="dst" style="width:100vw;height:55vh;background:#c63;font-size:40px">drop here</div>
+<script>
+document.getElementById('src').addEventListener('dragstart', e => {
+  e.dataTransfer.setData('text/plain', 'hello from firefox');
+  e.dataTransfer.effectAllowed = 'copyMove';
+});
+const dst = document.getElementById('dst');
+dst.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+dst.addEventListener('drop', e => {
+  e.preventDefault();
+  window.dump('DROPPED-IN-FIREFOX ' + e.dataTransfer.types.join(',') + ' ' + e.dataTransfer.getData('text/plain') + '\n');
+  document.title = 'dropped:' + e.dataTransfer.types.join(',') + ':' + e.dataTransfer.getData('text/plain') + ':' + e.dataTransfer.getData('text/uri-list');
+});
+</script></body></html>
